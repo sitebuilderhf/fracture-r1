@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow">
+    <meta property="og:title" content="Fracture • Dead Air">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sitebuilderhf.github.io/fracture-r1/">
+    <meta property="og:image" content="https://sitebuilderhf.github.io/fracture-r1/cover.jpg">
+    <meta property="og:description" content="Lead Beacon squad through the Old Port and reach the last flight out. Play in Chrome on desktop.">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Fracture • Dead Air</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="/fracture-r1/assets/index-DA4cTf1G.js"></script>
+    <link rel="stylesheet" crossorigin href="/fracture-r1/assets/index-UYex0hM1.css">
+  </head>
+  <body>
+    <div id="ui" class="preparing">
+      <header>
+        <svg width="48" height="32" viewBox="0 0 52 36" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M0 32 17 3h9L9 32Zm15 0L32 3h6L21 32ZM26 32l11.5-20L49 32H40l-3-5-3 5Z"
+          />
+        </svg>
+        <strong>FRACTURE</strong>
+        <nav aria-label="Main menu">
+          <button id="lobby" aria-pressed="true">Mission</button>
+          <button id="crew" disabled>Squad</button>
+          <button id="gear" disabled>Armory</button>
+          <button id="config">Options</button>
+          <button id="help">Controls</button>
+        </nav>
+        <span class="loc">ADRIA &nbsp;/&nbsp; OLD PORT</span>
+        <span class="hour">18:47</span>
+      </header>
+      <main id="home">
+        <small id="operation">Operation 06 &nbsp; / &nbsp; Beacon squad</small>
+        <button hidden id="briefBack" title="Back to mission">
+          ← &nbsp; Briefing
+        </button>
+        <h1 id="title">Dead Air</h1>
+        <p id="sub">
+          The last evacuation flight is grounded. Lead your squad through the
+          Old Port and reopen the air corridor.
+        </p>
+        <div hidden class="marks" id="result"></div>
+        <div class="actions">
+          <button id="go" disabled>Loading · 515 MB</button>
+          <button id="threat" title="Cycle incoming damage">
+            <span>Difficulty</span><b id="level">Normal</b>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9L7 5L11 9M7 5v14M13 15l4 4l4-4M17 19V5" />
+            </svg>
+          </button>
+        </div>
+        <button hidden id="restart">Start from the beginning</button>
+      </main>
+      <footer>
+        <div id="previews">
+          <div class="scope">
+            <span id="channel">Mission recon</span>
+            <button aria-label="Previous view" id="prevView">←</button>
+            <button aria-label="Next view" id="nextView">→</button>
+          </div>
+          <ol id="route"></ol>
+        </div>
+        <button id="kit" disabled aria-label="Change weapon">
+          <svg class="badge" viewBox="0 0 60 52" aria-hidden="true">
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              d="M30 1 58 12v21L30 50 2 33V12Z"
+            />
+            <path
+              fill="currentColor"
+              d="m30 10 9 22-9-5-9 5Zm-20 8 11 4-2 4-9-5Zm40 0-11 4 2 4 9-5ZM28 32l2 9 2-9Z"
+            />
+          </svg>
+          <span><span>Equipped</span><b id="kitName"></b></span>
+          <img id="kitModel" alt="" />
+        </button>
+      </footer>
+      <article hidden id="panel">
+        <div class="bar">
+          <strong id="heading"></strong
+          ><button id="close">BACK &nbsp; ✕</button>
+        </div>
+        <div id="settings" hidden>
+          <label
+            >Graphics<select id="quality">
+              <option>Performance</option>
+              <option selected>High</option>
+              <option>Cinematic · 4× MSAA</option>
+            </select></label
+          >
+          <label
+            >Color grade<select id="look">
+              <option>Film</option>
+              <option>Neutral</option>
+              <option>Amber</option>
+              <option selected>Photo</option>
+            </select></label
+          >
+          <label
+            >Exposure<input
+              id="bright"
+              type="range"
+              min="30"
+              max="170"
+              value="100"
+          /></label>
+          <label
+            >Render resolution<select id="size">
+              <option value="0" selected>Screen · up to 1440p</option>
+              <option value="1440">1440p</option>
+              <option value="1080">1080p</option>
+              <option value="900">900p</option>
+              <option value="720">720p</option>
+            </select></label
+          >
+          <label
+            >Field of view<select id="viewAngle">
+              <option value="80">80°</option>
+              <option value="86" selected>86°</option>
+              <option value="90">90°</option>
+              <option value="98">98°</option>
+            </select></label
+          >
+          <label
+            >Weapon position<select id="pose">
+              <option>Shoulder</option>
+              <option>Low right</option>
+            </select></label
+          >
+          <label
+            >Incoming damage<select id="diff">
+              <option>Low</option>
+              <option selected>Normal</option>
+              <option>High</option>
+              <option>None · Recon</option>
+            </select></label
+          >
+          <label
+            >Mouse sensitivity<input
+              type="range"
+              min="25"
+              max="295"
+              value="100"
+              id="sens"
+          /></label>
+          <label
+            >Camera motion<input
+              type="range"
+              min="0"
+              max="100"
+              value="80"
+              id="motion"
+          /></label>
+          <label
+            >Audio mix<select id="audioMix">
+              <option>Headphones</option>
+              <option>Speakers</option>
+              <option>Night</option>
+            </select></label
+          >
+          <label
+            >Volume<input type="range" min="0" max="100" value="62" id="volume"
+          /></label>
+          <label title="Requires a local English voice"
+            >Spoken commands<input type="checkbox" checked id="speech"
+          /></label>
+          <label
+            >Mission score<input type="checkbox" checked id="music"
+          /></label>
+          <label>Show FPS<input type="checkbox" id="count" /></label>
+          <label>Creator build 01<a href="./credits.txt" target="_blank" rel="noopener" style="color:inherit;">Credits &amp; licenses ↗</a></label>
+        </div>
+        <div hidden id="keys">
+          <label
+            >Move / sprint <strong>W A S D &nbsp; / &nbsp; Shift</strong></label
+          >
+          <label>Quiet walk<strong>Left Alt / Option</strong></label>
+          <label
+            >Look / capture mouse<strong
+              >Arrows &nbsp; / &nbsp; M</strong
+            ></label
+          >
+          <label>Use / revive teammate<strong>Hold F</strong></label>
+          <label>Move squad to crosshair<strong>Q</strong></label>
+          <label
+            >Hold position / regroup<strong>X &nbsp; / &nbsp; Z</strong></label
+          >
+          <label>Fire / aim<strong>LMB &nbsp; / &nbsp; RMB</strong></label>
+          <label
+            >Crouch / slide while sprinting<strong
+              >C &nbsp; or &nbsp; Ctrl</strong
+            ></label
+          >
+          <label>Jump / vault<strong>Space</strong></label>
+          <label
+            >Reload / inspect / knife<strong
+              >R &nbsp; / &nbsp; I &nbsp; / &nbsp; V</strong
+            ></label
+          >
+          <label
+            >Throw / cycle grenades<strong>G &nbsp; / &nbsp; B</strong></label
+          >
+          <label
+            >Armory / cycle weapons<strong
+              >Tab &nbsp; / &nbsp; Wheel</strong
+            ></label
+          >
+          <label>Select weapon<strong>1–9, 0, −, =</strong></label>
+          <label
+            >Toggle HUD / pause<strong>H &nbsp; / &nbsp; Esc</strong></label
+          >
+        </div>
+        <div hidden id="armory"></div>
+      </article>
+    </div>
+  </body>
+</html>
